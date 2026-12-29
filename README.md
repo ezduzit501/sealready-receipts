@@ -63,3 +63,27 @@ Never on chain: record text, names, addresses, amounts, or document contents.
 ## Honest scope
 
 Working testnet proof of concept. Production identity, sponsor countersignature, payments, legal advice, and mainnet deployment are not claimed.
+
+## Organizer checklist
+
+- Public repo with full source: this repo. App source is in `src/`, front end source is `public/index.html`, tests are in `test/`, and proof data is in `proof.json` and `SUBMISSION.md`.
+- Who it is for: legal aid, reentry programs, and record clearing applicants.
+- How it works: see "How it works" above. Private record stays off chain, only its SHA-256 hash is anchored.
+- Stellar proof: no Soroban contract is claimed in this build. The Stellar testnet transaction is `71dcd975ae873873a51beb030cc94438722a54437de6a43bb82c169f59499b6f`, issuer `GBNBOJXXHUTPHFOW5FSHQYDFWPE52N5L4E7GSNMZLBEAB6E24RRX5I6V`, receipt hash `b3b519268e4a2f65cd1c7adcb2185ac58d964d59077f0cd0978057891df78aac`, also in `proof.json` above.
+- Live link: no public live demo link is claimed for this repo. Run it locally with the command below.
+- Video: no YouTube or Vimeo link is claimed in this README, and no hosted demo video is claimed. Video is optional for this hackathon.
+- Unfinished or mocked: testnet proof of concept, throwaway Friendbot-funded issuer key generated in memory and never saved, so the issuer proves the anchor happened and is not a production identity. Production identity, sponsor countersignature, payments, telephony or office integration, legal advice where relevant, and mainnet deployment are not claimed. See "Honest scope" above.
+
+## How to run
+
+Environment variables: none required. No secrets are needed to run tests, serve the front end, or verify the committed proof. `npm run demo` creates a fresh throwaway testnet account, anchors a new hash, and overwrites `proof.json`, so verify the committed proof first and run demo last.
+
+```bash
+npm install
+npm test
+npm start
+# open http://localhost:4173
+
+# Optional, last: anchor a fresh testnet proof and overwrite proof.json
+npm run demo
+```
