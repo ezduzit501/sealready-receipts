@@ -1,0 +1,17 @@
+[package]
+name = "clearance-track"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Record clearing case progress on Stellar: ordered, role-gated steps and a public clearance check with no personal data on chain"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SealReady Receipts: record clearing proof, record stays private</title>
+  <meta name="description" content="Clearing a record runs through ordered steps. SealReady Receipts tracks each step on Stellar and lets an employer confirm a granted order with one code. No name, docket or record on chain.">
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#verify">Skip to the clearance check</a>
+
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="./">
+        <img src="logo.png" alt="" width="36" height="36">
+        <span><strong>SealReady Receipts</strong><small>Clearance Track on Stellar</small></span>
+      </a>
+      <div class="source" role="radiogroup" aria-label="Data source">
+        <button type="button" class="seg" data-source="testnet" role="radio" aria-checked="false">Testnet</button>
+        <button type="button" class="seg" data-source="sandbox" role="radio" aria-checked="true">Sandbox</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" role="status" hidden></div>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Sealing · Expunction · Nondisclosure · Set aside</p>
+      <h1>Record clearing proof.<br>The record stays private.</h1>
+      <p class="lede">Clearing a record runs through ordered steps. Even after a judge signs the order, people still get turned away because nobody can confirm it fast. Here each step is signed by the right role on Stellar, and an employer, landlord or program confirms the order with one code. No name, no docket number, no record.</p>
+      <ul class="facts">
+        <li><b>5</b> ordered steps, each signed by an allowed role</li>
+        <li><b>0</b> names, dockets or records on chain</li>
+        <li><b>1</b> code to confirm a granted order</li>
+      </ul>
+    </section>
+
+    <section id="verify" class="card verify" aria-labelledby="verify-h">
+      <div class="card-head">
+        <div>
+          <h2 id="verify-h">Verify a clearance</h2>
+          <p class="sub">For employers, landlords and programs. Reads only. Nothing to sign.</p>
+        </div>
+        <span class="source-tag" data-source-tag></span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="How to verify">
+        <button type="button" role="tab" id="tab-code" aria-controls="panel-code" aria-selected="true">I have a clearance code</button>
+        <button type="button" role="tab" id="tab-docket" aria-controls="panel-docket" aria-selected="false" tabindex="-1">I have the docket number</button>
+      </div>
+
+      <form id="panel-code" class="panel" role="tabpanel" aria-labelledby="tab-code">
+        <label for="code-input">Clearance code (the case commitment the applicant shared)</label>
+        <div class="row">
+          <input id="code-input" class="mono" inputmode="text" autocomplete="off" spellcheck="false" placeholder="64 hex characters">
+          <button type="submit" class="btn primary">Verify</button>
+        </div>
+      </form>
+
+      <form id="panel-docket" class="panel" role="tabpanel" aria-labelledby="tab-docket" hidden>
+        <p class="hint">Use this when you already know the docket number, for example from a background report, and the applicant gives you their salt. The code is computed in your browser. Only the resulting hash is looked up.</p>
+        <div class="grid3">
+          <label>State
+            <select id="d-state"><option>AR</option><option>TX</option><option>AZ</option><option>OK</option><option>LA</option><option>MO</option><option>TN</option><option>MS</option></select>
+          </label>
+          <label>Docket number
+            <input id="d-docket" autocomplete="off" spellcheck="false" placeholder="60CR-14-0042">
+          </label>
+          <label>Salt from the applicant
+            <input id="d-salt" class="mono" autocomplete="off" spellcheck="false" placeholder="hex">
+          </label>
+        </div>
+        <button type="submit" class="btn primary">Compute and verify</button>
+      </form>
+
+      <div id="verify-result" class="result" aria-live="polite"></div>
+      <p class="demo-line">Fictional demo: <button type="button" class="link" id="demo-code">use a cleared track's code</button> · <button type="button" class="link" id="demo-docket">use its docket and salt</button></p>
+    </section>
+
+    <section id="tracks" class="block" aria-labelledby="tracks-h">
+      <div class="block-head">
+        <div>
+          <h2 id="tracks-h">Case tracks</h2>
+          <p class="sub">Every track on the <span data-source-name>sandbox</span>. Roles, times and hashes only.</p>
+        </div>
+        <span class="source-tag" data-source-tag></span>
+      </div>
+      <div id="track-list" class="track-list" role="list"></div>
+
+      <article id="track-detail" class="card detail" aria-live="polite">
+        <p class="muted">Pick a track.</p>
+      </article>
+    </section>
+
+    <section id="play" class="card play" aria-labelledby="play-h">
+      <div class="card-head">
+        <div>
+          <h2 id="play-h">Play every role</h2>
+          <p class="sub">Sandbox. Runs in your browser with fictional people and offices. The rules and error codes mirror the contract.</p>
+        </div>
+        <button type="button" class="btn ghost" id="reset">Reset sandbox</button>
+      </div>
+
+      <div class="roles" role="radiogroup" aria-label="Act as">
+        <button type="button" class="role-btn" data-actor="applicant" role="radio"></button>
+        <button type="button" class="role-btn" data-actor="legalAid" role="radio"></button>
+        <button type="button" class="role-btn" data-actor="clerkAR" role="radio"></button>
+        <button type="button" class="role-btn" data-actor="clerkTX" role="radio"></button>
+      </div>
+
+      <div class="play-grid">
+        <div>
+          <h3>Actions on the selected track</h3>
+          <p class="sub" id="play-target"></p>
+          <label class="file">Evidence file (optional, hashed in your browser, never uploaded)
+            <input type="file" id="evidence-file">
+          </label>
+          <div id="actions" class="actions"></div>
+        </div>
+        <form id="open-form" class="open-form">
+          <h3>Open a new track as the applicant</h3>
+          <div class="grid2">
+            <label>State
+              <select id="o-state"><option>AR</option><option>TX</option><option>AZ</option></select>
+            </label>
+            <label>Remedy
+              <select id="o-remedy">
+                <option value="1">Sealing</option>
+                <option value="2">Expunction</option>
+                <option value="3">Nondisclosure</option>
+                <option value="4">Set aside</option>
+              </select>
+            </label>
+          </div>
+          <label>Docket number (fictional)
+            <input id="o-docket" autocomplete="off" value="60CR-19-0815">
+          </label>
+          <label>Your secret salt
+            <span class="row"><input id="o-salt" class="mono" autocomplete="off" readonly><button type="button" class="btn ghost small" id="new-salt">New</button></span>
+          </label>
+          <p class="hint">Only the hash of state, docket and salt goes on chain. Keep the salt. Without it nobody can link the code to the docket.</p>
+          <button type="submit" class="btn primary">Open track</button>
+        </form>
+      </div>
+
+      <h3 class="log-h">Event log</h3>
+      <ol id="log" class="log" aria-live="polite"></ol>
+    </section>
+
+    <section class="block how" aria-labelledby="how-h">
+      <h2 id="how-h">How it works</h2>
+      <div class="cols">
+        <div class="col">
+          <h3>1. Roles</h3>
+          <p>The admin registers legal aid groups and court clerk office keys, one state each. Roles can be revoked. A check shows if the clerk who granted an order still holds the role.</p>
+        </div>
+        <div class="col">
+          <h3>2. Steps</h3>
+          <p>The applicant opens a track from a pseudonymous address with a commitment: SHA-256 of state, docket and a secret salt. Steps go in order. Each stores who signed, when, and the hash of an off-chain file.</p>
+        </div>
+        <div class="col">
+          <h3>3. Verify</h3>
+          <p>Once a clerk records the order, <code>verify_cleared(commitment)</code> returns the remedy, state, date and clerk key. The applicant shares the code. The verifier never sees the record.</p>
+        </div>
+      </div>
+      <div class="cols two">
+        <div class="col onchain">
+          <h3>On chain</h3>
+          <p>Addresses, role grants with office names, a two letter state code, remedy, step, timestamps, SHA-256 hashes.</p>
+        </div>
+        <div class="col offchain">
+          <h3>Never on chain</h3>
+          <p>Names, docket numbers, charges, the petition, the order, the salt.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof" class="block" aria-labelledby="proof-h">
+      <h2 id="proof-h">Testnet proof</h2>
+      <div id="proof-body" class="card"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="disclaimer"><strong>Not legal advice. Not a court or government service.</strong> All people, offices, dockets and evidence shown here are fictional demo data. A cleared result here does not replace a certified copy of the court's order.</p>
+      <p>Part of <a href="https://sealready.online" rel="noopener">SealReady</a>.</p>
+      <p>James Hensley, founder of Reclaimed Ventures LLC (SealReady and On Paper), Conway, Arkansas.</p>
+      <p><a href="https://github.com/ezduzit501/sealready-receipts" rel="noopener">Source on GitHub</a> · MIT license · Built for Stellar Hacks: Full Orbit</p>
+    </div>
+  </footer>
+</body>
+</html>

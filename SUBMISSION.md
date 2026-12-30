@@ -1,6 +1,6 @@
-# SealReady Receipts submission copy
+# SealReady Receipts: DoraHacks submission text
 
-Status: Submitted. DoraHacks build 57487
+DoraHacks build 57487. Stellar Hacks: Full Orbit.
 
 ## Name
 
@@ -8,58 +8,54 @@ SealReady Receipts
 
 ## Tagline
 
-Record clearing proof, record stays private.
+Record clearing proof. The record stays private.
 
 ## Short description
 
-SealReady Receipts anchors only a hash of each step, never the record itself. The applicant chooses what to reveal, and a verifier recomputes the hash.
+A Soroban contract that tracks a record clearing case (sealing, expunction, nondisclosure, set aside) through ordered, role-signed steps. Once a clerk key records the order, an employer, landlord or program confirms it with one code. No name, docket number or record goes on chain.
+
+## Who it is for
+
+Applicants clearing a record, the legal aid groups that help them, court clerk offices, and the employers, landlords and reentry programs that need to confirm an order.
 
 ## Problem
 
-People clearing a record must prove eligibility checks, filings, and hearings to multiple offices. The record itself should not travel with every proof request.
+Clearing a record is a sequence of steps, and people have to prove progress along the way without handing over the record. After the order is granted, people still get turned away because nobody can quickly confirm it is real and current.
 
-## Solution
+## How it works
 
-SealReady Receipts anchors only a hash of each step, never the record itself. The applicant chooses what to reveal, and a verifier recomputes the hash. Categories: eligibility-check, filing, hearing.
+- The admin registers role holders: LegalAid (legal aid groups, nonprofits) and Clerk (a court clerk office key), each scoped to one state. Roles can be revoked.
+- The applicant opens a track from a pseudonymous address with a case commitment: SHA-256 of state, docket number and a secret salt the applicant keeps.
+- Steps go in strict order, each signed by an allowed role: eligibility checked (applicant or legal aid), petition prepared (applicant or legal aid), petition filed (legal aid or clerk), hearing set (clerk), order granted or denied (clerk). The applicant can withdraw. A clerk can rescind a granted order entered in error.
+- Each step stores the signer, the time and the SHA-256 of an off-chain evidence file.
+- `verify_cleared(commitment)` returns cleared, remedy, state, cleared_at, the clerk key, and whether that key still holds the Clerk role.
+- A verifier who already has the docket from a background report can take the applicant's salt and recompute the commitment in the browser.
 
 ## How Stellar is used
 
-The private record stays off chain. The app hashes subject ID, category, timestamp, and record text with SHA-256 (`src/receipt.js`), then anchors only that hash on Stellar testnet with a ManageData entry named `sealready_receipt` and a hash memo (`src/demo-testnet.js`). A verifier recomputes the hash from the record the owner chooses to reveal. No personal data or document text is stored on chain. There is no Soroban contract in this build, and none is claimed.
+Soroban contract on soroban-sdk 30.1.0 with a constructor, typed errors, contract types, events on every state change, `require_auth` per role, `env.crypto().sha256`, and persistent storage with TTL extension. The static web app reads the contract over Soroban RPC with `@stellar/stellar-sdk` 15 by simulating read-only calls. The deploy script uses `uploadContractWasm` and `createCustomContract` with constructor arguments.
 
 ## Proof
 
-- Network: Stellar testnet
-- Category: `eligibility-check`
-- Issued at: `2026-12-29T14:14:06.400Z`
-- Receipt hash: `b3b519268e4a2f65cd1c7adcb2185ac58d964d59077f0cd0978057891df78aac`
-- Issuer: `GBNBOJXXHUTPHFOW5FSHQYDFWPE52N5L4E7GSNMZLBEAB6E24RRX5I6V` (https://stellar.expert/explorer/testnet/account/GBNBOJXXHUTPHFOW5FSHQYDFWPE52N5L4E7GSNMZLBEAB6E24RRX5I6V)
-- Transaction: `71dcd975ae873873a51beb030cc94438722a54437de6a43bb82c169f59499b6f` (https://stellar.expert/explorer/testnet/tx/71dcd975ae873873a51beb030cc94438722a54437de6a43bb82c169f59499b6f)
+- Contract ID: pending deploy
+- Transactions: pending deploy. `node scripts/deploy-and-seed.mjs` writes them to `deployments/testnet.json` with stellar.expert links.
+- v1 proof (earlier version of this repo, classic ManageData transaction, no contract): https://stellar.expert/explorer/testnet/tx/71dcd975ae873873a51beb030cc94438722a54437de6a43bb82c169f59499b6f. Made by the earlier code, kept in `proofs/v1-2026-12-25.json`.
 
-## Judge quickstart
+## How to run
 
 ```bash
-npm install
+cargo test
 npm test
-npm start
-# open http://localhost:4173
+npm start            # http://localhost:4173
+npm ci --prefix scripts && node scripts/deploy-and-seed.mjs
 ```
 
-Create a receipt hash on the page, paste it into the verify box, change one character in the record, and create again to see the mismatch. Then open the transaction link above. Note: `npm run demo` anchors a fresh hash from a new Friendbot-funded testnet account and overwrites `proof.json`, so verify the committed proof first.
-
-## 60 second video script
-
-0:00 to 0:10. "Record clearing proof, record stays private. People clearing a record must prove eligibility checks, filings, and hearings to multiple offices. The record itself should not travel with every proof request."
-0:10 to 0:30. Show the page. Create a receipt hash. Point out the record text never leaves the browser in this step.
-0:30 to 0:45. Paste the hash into the verify box, change one character, create again, show the no match verdict.
-0:45 to 0:60. Open the Stellar Expert transaction. Show the hash memo and the `sealready_receipt` entry. Close with the honest scope line below.
+No environment variables required.
 
 ## Honest scope
 
-Working testnet proof of concept built during Stellar Hacks: Full Orbit by James Hensley, Reclaimed Ventures. Production identity, sponsor countersignature, payments, legal advice, and mainnet deployment are not claimed.
+Real: the contract and its 31 tests, the compiled wasm, the web verify box, stepper and docket check, and the sandbox that mirrors the contract rules (22 tests). Fictional: every person, office, docket and evidence file in the demo. Not done: testnet deployment of the new contract, any real court or legal aid use, holder binding beyond the docket check. Not legal advice. Not a court or government service.
 
-## Still needed before submitting or updating
+## Builder
 
-- Public repo URL pasted into the submission form (no repo URL is recorded in this folder).
-- Live demo URL, or a clear note that judges run it locally with the quickstart above.
-- 60 second video recorded from the script above.
-- Logo from `public/logo.png` where present.
+James Hensley, founder of Reclaimed Ventures LLC (SealReady and On Paper), Conway, Arkansas. Part of SealReady (https://sealready.online).

@@ -1,0 +1,15 @@
+{
+  "name": "clearance-track-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Deploy and seed the clearance-track contract on Stellar testnet",
+  "scripts": {
+    "deploy:testnet": "node deploy-and-seed.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^15.1.0"
+  },
+  "overrides": {
+    "axios": "^1.16.1"
+  }
+}

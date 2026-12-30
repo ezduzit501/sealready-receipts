@@ -1,0 +1,37 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Unit tests (includes a run against the committed wasm)
+        run: cargo test
+      - name: Check committed wasm hash
+        run: sha256sum -c artifacts/SHA256SUMS
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax check
+        run: |
+          node --check web/app.js
+          node --check web/sim.js
+          node --check scripts/deploy-and-seed.mjs
+      - name: Simulation tests
+        run: npm test
+      - name: Deploy script dependencies install cleanly
+        run: npm ci --prefix scripts

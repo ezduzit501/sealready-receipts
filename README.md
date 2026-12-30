@@ -1,89 +1,192 @@
 # SealReady Receipts
 
-**Record clearing proof, record stays private.**
+**Record clearing proof. The record stays private.**
 
-DoraHacks build 57487. Stellar testnet proof of concept, built during Stellar Hacks: Full Orbit by James Hensley, Reclaimed Ventures.
+A Soroban contract (`clearance-track`) that tracks a record clearing case through ordered, role-signed steps, and lets an employer, landlord or program confirm a granted order with one code. No name, docket number or record goes on chain.
 
-Built for legal aid, reentry programs, and record clearing applicants.
+DoraHacks build 57487, Stellar Hacks: Full Orbit. Not legal advice. Not a court or government service.
+
+## Who it is for
+
+- **Applicants** clearing a record by sealing, expunction, nondisclosure or set aside.
+- **Legal aid groups and nonprofits** that help them through eligibility and paperwork.
+- **Court clerk offices** that record filings, hearings and orders.
+- **Employers, landlords and reentry programs** that need to confirm an order fast.
 
 ## The problem
 
-People clearing a record must prove eligibility checks, filings, and hearings to multiple offices. The record itself should not travel with every proof request.
+Clearing a record is a sequence: check eligibility, prepare the petition, file it, get a hearing or a ruling, get the order. People have to show progress to employers, landlords and programs along the way, and the usual way to show it is to hand over the record itself.
 
-## The build
-
-SealReady Receipts anchors only a hash of each step, never the record itself. The applicant chooses what to reveal, and a verifier recomputes the hash.
-
-Categories: eligibility-check, filing, hearing.
-
-## Judge quickstart (about a minute)
-
-```bash
-npm install
-npm test
-npm start
-# open http://localhost:4173
-```
-
-1. On the page, click **Create receipt hash**.
-2. Paste that hash into the verify box, change one character in the record text, and create again. The verdict flips to no match. That is the tamper check.
-3. Open the transaction link below and confirm the hash memo and the `sealready_receipt` ManageData entry on Stellar testnet.
-
-Verify the committed proof first. `npm run demo` creates a fresh Friendbot-funded testnet account, anchors a new hash, and **overwrites `proof.json`**. Run it last, or copy `proof.json` first.
-
-## Stellar testnet proof
-
-Source: `proof.json` in this repo.
-
-| Field | Value |
-|---|---|
-| Network | Stellar testnet |
-| Category | `eligibility-check` |
-| Issued at | `2026-12-29T14:14:06.400Z` |
-| Receipt hash | `b3b519268e4a2f65cd1c7adcb2185ac58d964d59077f0cd0978057891df78aac` |
-| Issuer | [`GBNBOJXXHUTPHFOW5FSHQYDFWPE52N5L4E7GSNMZLBEAB6E24RRX5I6V`](https://stellar.expert/explorer/testnet/account/GBNBOJXXHUTPHFOW5FSHQYDFWPE52N5L4E7GSNMZLBEAB6E24RRX5I6V) |
-| Transaction | [`71dcd975ae873873a51beb030cc94438722a54437de6a43bb82c169f59499b6f`](https://stellar.expert/explorer/testnet/tx/71dcd975ae873873a51beb030cc94438722a54437de6a43bb82c169f59499b6f) |
-| Personal data on chain | None. Hash only. |
+After the order is granted, the problem gets worse, not better. Background checks can lag behind the court. The person holding the order is asked to prove it, and the verifier has no quick way to confirm it is real and current.
 
 ## How it works
 
-1. The private record stays off chain with its owner.
-2. The app creates a SHA-256 hash from subject ID, category, timestamp, and record text (`src/receipt.js`).
-3. `npm run demo` anchors that hash on Stellar testnet with ManageData (`sealready_receipt`) and a hash memo (`src/demo-testnet.js`).
-4. A verifier recomputes the hash from the record the owner chooses to reveal, and compares it with the anchored hash.
+1. The admin registers role holders. `LegalAid` for legal aid groups and nonprofits. `Clerk` for a court clerk office key. Each holder is scoped to one state code. The admin can revoke.
+2. The applicant opens a track from a pseudonymous address. They pass a **case commitment**: `SHA-256("<STATE>|<DOCKET>|<SALT>")`. The salt is 32 random bytes the applicant keeps. Without it, nobody can test docket numbers against the commitment.
+3. Steps go in order. Each one stores who signed, when, and the SHA-256 of an off-chain evidence file (a worksheet, a file-stamped petition, a notice of hearing, the signed order).
+4. When a clerk records the order, `verify_cleared(commitment)` returns `cleared: true` with the remedy, state, time and clerk key, plus whether that key still holds the Clerk role.
+5. The applicant shares the commitment, not the docket. A verifier who already has the docket from a background report can instead take the applicant's salt and recompute the commitment locally.
 
-There is no Soroban contract in this build. The anchor is a classic Stellar transaction. The demo key is a throwaway testnet key generated in memory and never saved or printed, so the issuer above proves the anchor happened, not a production identity.
+```mermaid
+stateDiagram-v2
+    [*] --> Opened: open (applicant)
+    Opened --> EligibilityChecked: check_eligibility (applicant or legal aid)
+    EligibilityChecked --> PetitionPrepared: prepare_petition (applicant or legal aid)
+    PetitionPrepared --> PetitionFiled: file_petition (legal aid or clerk)
+    PetitionFiled --> HearingSet: set_hearing (clerk, 0 = no hearing)
+    HearingSet --> OrderGranted: grant_order (clerk)
+    HearingSet --> Denied: deny (clerk)
+    OrderGranted --> Rescinded: rescind (clerk)
+    Opened --> Withdrawn: withdraw (applicant)
+    EligibilityChecked --> Withdrawn
+    PetitionPrepared --> Withdrawn
+    PetitionFiled --> Withdrawn
+    HearingSet --> Withdrawn
+    Denied --> [*]
+    Withdrawn --> [*]
+```
 
-## What is on chain, and what is not
+```mermaid
+sequenceDiagram
+    participant A as Applicant
+    participant L as Legal aid
+    participant C as Clerk key
+    participant K as clearance-track
+    participant E as Employer
+    A->>K: open(applicant, commitment, "AR", Sealing)
+    L->>K: check_eligibility, prepare_petition, file_petition
+    C->>K: set_hearing, grant_order
+    A-->>E: shares the commitment (64 hex)
+    E->>K: verify_cleared(commitment), read only
+    K-->>E: cleared, Sealing, AR, cleared_at, clerk, clerk_active
+```
 
-On chain: receipt hash, ManageData entry name, issuer account, transaction timestamp.
+## Contract API
 
-Never on chain: record text, names, addresses, amounts, or document contents.
+`contracts/clearance-track/src/lib.rs`. Every state-changing call uses `require_auth` on the signer named in the table, emits an event, and bumps storage TTLs.
 
-## Honest scope
+| Function | Who signs | Effect |
+|---|---|---|
+| `__constructor(admin)` | deployer | Sets the admin. |
+| `grant_role(holder, role, state, label)` | admin | Registers a LegalAid or Clerk for one state. One role per address. |
+| `revoke_role(holder)` | admin | Removes the role. Past steps stay. Clearances it granted show `clerk_active: false`. |
+| `transfer_admin(new_admin)` | admin | Hands over the admin key. |
+| `open(applicant, case_commitment, state, remedy)` | applicant | Opens a track. Commitment must be unique and non-zero. Max 10 tracks per address. |
+| `check_eligibility(actor, id, evidence_hash, check_ref)` | applicant or LegalAid (same state) | Step 1. `check_ref` can hold the hash of a paid SealReady Check request. |
+| `prepare_petition(actor, id, evidence_hash)` | applicant or LegalAid | Step 2. |
+| `file_petition(actor, id, evidence_hash)` | LegalAid or Clerk | Step 3. The applicant cannot sign it. |
+| `set_hearing(clerk, id, hearing_at, evidence_hash)` | Clerk | Step 4. `hearing_at = 0` means no hearing is required. |
+| `grant_order(clerk, id, evidence_hash)` | Clerk | Step 5. Sets `cleared_at` and the clerk. Emits `cleared`. |
+| `deny(clerk, id, evidence_hash)` | Clerk | Step 5, other outcome. Ends the track. |
+| `withdraw(id)` | applicant | Ends an active track. |
+| `rescind(clerk, id, evidence_hash)` | Clerk | Records that a granted order was vacated or entered in error. `cleared` turns false. |
+| `verify_cleared(case_commitment)` | nobody (read) | `Option<Clearance>`: track id, cleared, status, remedy, state, cleared_at, clerk, clerk_active. |
+| `commitment_matches(case_commitment, preimage)` | nobody (read) | True if SHA-256(preimage) equals the commitment. The web app runs the same check locally so the preimage never leaves the browser. |
+| `get_track`, `list`, `count`, `track_id_of`, `tracks_of`, `role_of`, `admin` | nobody (read) | Public reads. No personal data in any of them. |
 
-Working testnet proof of concept. Production identity, sponsor countersignature, payments, legal advice, and mainnet deployment are not claimed.
+Rules the contract enforces: steps in strict order; no step twice; role and state must match the track; the applicant can never record a legal aid or clerk step on their own track, even if that address also holds a role; zero hashes are rejected; state codes are two uppercase letters; labels are 1 to 64 bytes. Typed errors `#1` to `#16` are listed in `Error` in `lib.rs`.
 
-## Organizer checklist
+## Stellar tech used
 
-- Public repo with full source: this repo. App source is in `src/`, front end source is `public/index.html`, tests are in `test/`, and proof data is in `proof.json` and `SUBMISSION.md`.
-- Who it is for: legal aid, reentry programs, and record clearing applicants.
-- How it works: see "How it works" above. Private record stays off chain, only its SHA-256 hash is anchored.
-- Stellar proof: no Soroban contract is claimed in this build. The Stellar testnet transaction is `71dcd975ae873873a51beb030cc94438722a54437de6a43bb82c169f59499b6f`, issuer `GBNBOJXXHUTPHFOW5FSHQYDFWPE52N5L4E7GSNMZLBEAB6E24RRX5I6V`, receipt hash `b3b519268e4a2f65cd1c7adcb2185ac58d964d59077f0cd0978057891df78aac`, also in `proof.json` above.
-- Live link: no public live demo link is claimed for this repo. Run it locally with the command below.
-- Video: no YouTube or Vimeo link is claimed in this README, and no hosted demo video is claimed. Video is optional for this hackathon.
-- Unfinished or mocked: testnet proof of concept, throwaway Friendbot-funded issuer key generated in memory and never saved, so the issuer proves the anchor happened and is not a production identity. Production identity, sponsor countersignature, payments, telephony or office integration, legal advice where relevant, and mainnet deployment are not claimed. See "Honest scope" above.
+- Soroban smart contract, `soroban-sdk` 30.1.0, Rust 2021, `wasm32v1-none`.
+- Constructor arguments (`__constructor`), typed `#[contracterror]` errors, `#[contracttype]` structs and integer enums, `#[contractevent]` events.
+- `require_auth` per role, `env.crypto().sha256` for the commitment check.
+- Instance storage for admin and counter, persistent storage for tracks, roles and the commitment index, with TTL extension on every touch.
+- Front end reads the contract with `@stellar/stellar-sdk` 15 by simulating read-only calls against Soroban RPC. No wallet, no signing.
+- Deploy script: `Operation.uploadContractWasm`, `Operation.createCustomContract` with constructor args, `rpc.Server.prepareTransaction`.
 
 ## How to run
 
-Environment variables: none required. No secrets are needed to run tests, serve the front end, or verify the committed proof. `npm run demo` creates a fresh throwaway testnet account, anchors a new hash, and overwrites `proof.json`, so verify the committed proof first and run demo last.
+Environment variables: none required. No secrets needed.
 
 ```bash
-npm install
-npm test
-npm start
-# open http://localhost:4173
+# Contract: 31 tests, including auth, error paths and a run against the committed wasm
+cargo test
 
-# Optional, last: anchor a fresh testnet proof and overwrite proof.json
-npm run demo
+# Simulation logic used by the web app: 22 tests, including checks that its
+# error codes and enum numbers match lib.rs
+npm test
+
+# Web app at http://localhost:4173
+npm start
+# or, without npx: python3 -m http.server 4173 --directory web
+
+# Deploy your own copy to testnet and seed the fictional demo story
+npm ci --prefix scripts && node scripts/deploy-and-seed.mjs
 ```
+
+The deploy script makes fresh friendbot-funded throwaway keys, uploads `artifacts/clearance_track.wasm`, deploys it, grants fictional roles, and seeds five fictional tracks: cleared (AR), in progress (TX), denied (AZ), withdrawn (AR), and granted then rescinded (AR). It also grants and revokes one role. It writes `deployments/testnet.json` and `web/deployment.json`. The web app then switches to live reads. The "Deploy to testnet" GitHub workflow (manual trigger) does the same and commits both files.
+
+### Try it in the browser
+
+1. Open the page. Without a deployment it runs in Sandbox mode with fictional data and says so in a banner.
+2. Click **use a cleared track's code** under "Verify a clearance". You get the employer view.
+3. Switch to **I have the docket number** and click **use its docket and salt**. The code is recomputed in your browser and checked.
+4. In **Play every role**, pick a track and act as the applicant, legal aid, the Arkansas clerk or the Texas clerk. Disallowed actions show the same error the contract returns, for example `WrongJurisdiction (#10)`.
+5. You can attach any file as evidence. It is hashed in your browser. Only the hash is used.
+
+### Build the wasm
+
+```bash
+rustup target add wasm32v1-none
+STELLAR_CLI_VERSION=30.1.0 cargo build --target wasm32v1-none --release -p clearance-track
+sha256sum target/wasm32v1-none/release/clearance_track.wasm   # compare with artifacts/SHA256SUMS
+```
+
+`soroban-sdk` 30 refuses to build for wasm unless `STELLAR_CLI_VERSION` is set, because it expects `stellar contract build` to run a spec-shaking step afterwards. The committed wasm was built with plain cargo as above, because stellar-cli could not be compiled in the build sandbox. The contract runs the same. The difference: its `contractspecv0` section keeps a few unused spec entries that the CLI would strip. `stellar contract build --package clearance-track` (stellar-cli 30.1.0) gives a smaller file with a different hash. `sha256sum -c artifacts/SHA256SUMS` checks the committed bytes, which are the bytes the deploy script uploads.
+
+## Testnet proof
+
+**clearance-track contract: pending deploy.** The build sandbox cannot reach Stellar testnet, so no contract ID or transaction hash is claimed for the new contract yet. Once `node scripts/deploy-and-seed.mjs` runs, `deployments/testnet.json` holds the contract ID, wasm hash and every transaction with a stellar.expert link.
+
+**v1 proof, from the earlier version of this repo.** The first version had no contract. It anchored one SHA-256 receipt hash with a classic ManageData transaction. That proof was made by the earlier code, which the rebuild removed. It is kept in [`proofs/v1-2026-12-25.json`](proofs/v1-2026-12-25.json) and explained in [`proofs/README.md`](proofs/README.md).
+
+- Transaction: [`71dcd975…99b6f`](https://stellar.expert/explorer/testnet/tx/71dcd975ae873873a51beb030cc94438722a54437de6a43bb82c169f59499b6f)
+- Issuer: [`GBNBOJXX…RRX5I6V`](https://stellar.expert/explorer/testnet/account/GBNBOJXXHUTPHFOW5FSHQYDFWPE52N5L4E7GSNMZLBEAB6E24RRX5I6V)
+
+## Honest scope
+
+Real:
+- The contract, its rules and its 31 tests. The compiled wasm and its hash.
+- The web app's verify box, stepper and docket check. In Testnet mode they read the deployed contract.
+- The sandbox simulation, tested against the same rules and error codes.
+
+Simulated or fictional:
+- Every person, office, docket, salt and evidence file in the demo. Role holders are throwaway keys, not real clerk offices or legal aid groups.
+- The admin is a single throwaway key. In production it should be a multisig held by the court system or a state administrative office.
+
+Not done:
+- The new contract is not deployed yet (pending deploy, see above).
+- No court, clerk office or legal aid group uses this. No real records.
+- No holder binding. The commitment shows that an order exists for that case. Linking it to the person in front of you still takes the docket check or an off-chain signature from the applicant's address.
+- Metadata can still leak. State, remedy and dates are public. Use a fresh applicant address per track.
+- No wallet writes in the web app. It is read only. Writes go through the deploy script or the Stellar CLI.
+- A cleared result here does not replace a certified copy of the court's order.
+
+## Related builds
+
+Sibling entries cover generic attestations (Reentry Receipts) and paid eligibility checks (SealReady Check via x402). This one is the case-progress state machine. The `check_ref` field on step 1 is where a SealReady Check payment hash would go.
+
+## Code map
+
+```
+contracts/clearance-track/src/lib.rs   Contract: types, errors, events, rules
+contracts/clearance-track/src/test.rs  31 contract tests
+artifacts/clearance_track.wasm         Release build, uploaded by the deploy script
+artifacts/SHA256SUMS                   Hash of the committed wasm
+scripts/deploy-and-seed.mjs            Testnet deploy plus fictional seed story
+web/index.html, styles.css, app.js     Static front end, no build step
+web/sim.js                             Contract rules mirrored in JavaScript
+test/sim.test.mjs                      Tests for sim.js, including parity with lib.rs
+proofs/                                v1 proof from the earlier version
+deployments/                           Testnet deployment record (after deploy)
+.github/workflows/                     CI and manual testnet deploy
+```
+
+## Builder
+
+James Hensley, founder of Reclaimed Ventures LLC (SealReady and On Paper), Conway, Arkansas. Part of [SealReady](https://sealready.online).
+
+## License
+
+MIT. See [LICENSE](LICENSE).

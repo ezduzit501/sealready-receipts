@@ -1,1 +1,16 @@
-{"dependencies": {"@stellar/stellar-sdk": "^13.3.0"}, "name": "sealready-receipts", "scripts": {"demo": "node src/demo-testnet.js", "start": "python3 -m http.server 4173 --directory public", "test": "node --test"}, "type": "module", "version": "1.0.0"}
+{
+  "name": "sealready-receipts",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Clearance Track: record clearing case progress on Stellar, with a public clearance check and no personal data on chain",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "start": "npx --yes serve web -l 4173",
+    "start:py": "python3 -m http.server 4173 --directory web"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
