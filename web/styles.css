@@ -231,3 +231,4 @@ input[readonly] { background: var(--soft); }
 @media (prefers-reduced-motion: no-preference) {
   .dot, .track-chip, .role-btn { transition: border-color 0.15s, box-shadow 0.15s, background 0.15s; }
 }
+.track-list .full { grid-column: 1 / -1; margin: 0; }

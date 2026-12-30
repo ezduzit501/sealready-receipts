@@ -304,9 +304,9 @@ function renderSource() {
     banner.className = "banner";
     banner.textContent = "Not deployed yet. Simulation mode with fictional data.";
   } else if (isLive()) {
-    banner.className = "banner live";
+    banner.className = state.chain.error ? "banner" : "banner live";
     banner.textContent = state.chain.error
-      ? `Testnet contract found but could not be read: ${state.chain.error}`
+      ? `Testnet contract found but could not be read: ${state.chain.error}. Switch to Sandbox for the simulation.`
       : `Reading contract ${short(state.deployment.contractId, 6, 6)} on Stellar testnet. Demo data on it is fictional.`;
   } else {
     banner.className = "banner";
@@ -318,11 +318,11 @@ function renderTrackList() {
   const list = $("#track-list");
   const all = tracks();
   if (isLive() && !state.chain.loaded) {
-    list.innerHTML = `<p class="muted">${state.chain.error ? esc(state.chain.error) : "Loading tracks from testnet…"}</p>`;
+    list.innerHTML = `<p class="muted full">${state.chain.error ? esc(state.chain.error) : "Loading tracks from testnet…"}</p>`;
     return;
   }
   if (!all.length) {
-    list.innerHTML = '<p class="muted">No tracks yet.</p>';
+    list.innerHTML = '<p class="muted full">No tracks yet.</p>';
     return;
   }
   const sel = state.selected[state.source];
