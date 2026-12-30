@@ -12,7 +12,7 @@ npm start                       # web app on http://localhost:4173
 npm ci --prefix scripts && node scripts/deploy-and-seed.mjs   # deploy your own testnet copy
 ```
 
-Rebuild the wasm: `STELLAR_CLI_VERSION=30.1.0 cargo build --target wasm32v1-none --release -p clearance-track`.
+Rebuild the wasm: `stellar contract build --package clearance-track` (stellar-cli 30.1.0).
 
 Layout: contract in `contracts/clearance-track/src/lib.rs`, tests in `src/test.rs`, front end in `web/` (mirror of the rules in `web/sim.js`, tested by `test/sim.test.mjs`), deploy script in `scripts/`.
 

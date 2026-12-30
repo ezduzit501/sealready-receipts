@@ -129,11 +129,12 @@ The deploy script makes fresh friendbot-funded throwaway keys, uploads `artifact
 
 ```bash
 rustup target add wasm32v1-none
-STELLAR_CLI_VERSION=30.1.0 cargo build --target wasm32v1-none --release -p clearance-track
+cargo install --locked stellar-cli   # stellar-cli 30.1.0 was used
+stellar contract build --package clearance-track
 sha256sum target/wasm32v1-none/release/clearance_track.wasm   # compare with artifacts/SHA256SUMS
 ```
 
-`soroban-sdk` 30 refuses to build for wasm unless `STELLAR_CLI_VERSION` is set, because it expects `stellar contract build` to run a spec-shaking step afterwards. The committed wasm was built with plain cargo as above, because stellar-cli could not be compiled in the build sandbox. The contract runs the same. The difference: its `contractspecv0` section keeps a few unused spec entries that the CLI would strip. `stellar contract build --package clearance-track` (stellar-cli 30.1.0) gives a smaller file with a different hash. `sha256sum -c artifacts/SHA256SUMS` checks the committed bytes, which are the bytes the deploy script uploads.
+The committed wasm was built with `stellar contract build` (stellar-cli 30.1.0). `soroban-sdk` 30 expects that command, so plain `cargo build` for wasm is refused. `sha256sum -c artifacts/SHA256SUMS` checks the committed bytes, which are the bytes the deploy script uploads.
 
 ## Testnet proof
 
