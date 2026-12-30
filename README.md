@@ -115,6 +115,9 @@ npm start
 npm ci --prefix scripts && node scripts/deploy-and-seed.mjs
 ```
 
+**Deploy from GitHub, no local setup:** open this repo's **Actions** tab, pick **Deploy to testnet**, press **Run workflow**. It runs `scripts/deploy-and-seed.mjs` on GitHub's machines with fresh throwaway testnet accounts and commits `deployments/testnet.json` and `web/deployment.json` back to `main`.
+
+
 The deploy script makes fresh friendbot-funded throwaway keys, uploads `artifacts/clearance_track.wasm`, deploys it, grants fictional roles, and seeds five fictional tracks: cleared (AR), in progress (TX), denied (AZ), withdrawn (AR), and granted then rescinded (AR). It also grants and revokes one role. It writes `deployments/testnet.json` and `web/deployment.json`. The web app then switches to live reads. The "Deploy to testnet" GitHub workflow (manual trigger) does the same and commits both files.
 
 ### Try it in the browser
