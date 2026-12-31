@@ -92,7 +92,7 @@ Rules the contract enforces: steps in strict order; no step twice; role and stat
 - Constructor arguments (`__constructor`), typed `#[contracterror]` errors, `#[contracttype]` structs and integer enums, `#[contractevent]` events.
 - `require_auth` per role, `env.crypto().sha256` for the commitment check.
 - Instance storage for admin and counter, persistent storage for tracks, roles and the commitment index, with TTL extension on every touch.
-- Front end reads the contract with `@stellar/stellar-sdk` 15 by simulating read-only calls against Soroban RPC. No wallet, no signing.
+- Front end reads the contract with `@stellar/stellar-sdk` 16.4 by simulating read-only calls against Soroban RPC. No wallet, no signing.
 - Deploy script: `Operation.uploadContractWasm`, `Operation.createCustomContract` with constructor args, `rpc.Server.prepareTransaction`.
 
 ## How to run

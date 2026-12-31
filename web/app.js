@@ -18,8 +18,8 @@ const DEFAULTS = {
 };
 
 const SDK_SOURCES = [
-  "https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@15/+esm",
-  "https://esm.sh/@stellar/stellar-sdk@15",
+  "https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@16.4.1/+esm",
+  "https://esm.sh/@stellar/stellar-sdk@16.4.1",
 ];
 
 /** The earlier v1 proof, made by the first version of this repo (see proofs/). */

@@ -33,7 +33,7 @@ Clearing a record is a sequence of steps, and people have to prove progress alon
 
 ## How Stellar is used
 
-Soroban contract on soroban-sdk 30.1.0 with a constructor, typed errors, contract types, events on every state change, `require_auth` per role, `env.crypto().sha256`, and persistent storage with TTL extension. The static web app reads the contract over Soroban RPC with `@stellar/stellar-sdk` 15 by simulating read-only calls. The deploy script uses `uploadContractWasm` and `createCustomContract` with constructor arguments.
+Soroban contract on soroban-sdk 30.1.0 with a constructor, typed errors, contract types, events on every state change, `require_auth` per role, `env.crypto().sha256`, and persistent storage with TTL extension. The static web app reads the contract over Soroban RPC with `@stellar/stellar-sdk` 16.4 by simulating read-only calls. The deploy script uses `uploadContractWasm` and `createCustomContract` with constructor arguments.
 
 ## Proof
 
