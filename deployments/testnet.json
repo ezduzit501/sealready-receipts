@@ -1,0 +1,255 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "protocolVersion": 30,
+  "sorobanSdk": "30.1.0",
+  "contractId": "CBDHX6JSXDU7VU5O7YUXLHNNCFS2LKCPTASFY2V3WKL2AC6LII24IE6V",
+  "contractUrl": "https://stellar.expert/explorer/testnet/contract/CBDHX6JSXDU7VU5O7YUXLHNNCFS2LKCPTASFY2V3WKL2AC6LII24IE6V",
+  "wasmFile": "artifacts/clearance_track.wasm",
+  "wasmSha256": "c352a211ef6d43456957124ee31499737f32817666b4813aa8f52bf399515e5a",
+  "deployedAt": "2026-12-31T14:53:13.587Z",
+  "note": "All accounts are throwaway testnet keys. All dockets, salts, offices and evidence are fictional demo data.",
+  "accounts": {
+    "admin": "GDLLFSPMT3NTUSDFFTPO3UX6UJHMS4BDNTBTUHIEKAIUZP6FCDEEALLD",
+    "legalAidAR": "GBTQOO7QQMCFKD4JCMXJGIUTQC6LQWN5ITOVIEQKOEH7T5OMSD2E75WP",
+    "clerkAR": "GB2MNZRJ2DII7HIXMZW5I7I3JGX2RB5VZD4PYHDZZAME2JHB2CXNSTVM",
+    "clerkTX": "GBF4V6SEPLRLDAFSTWL5LHPWORYX65JTEPYGU3L5VY72HVL4PMIRRPX6",
+    "clerkAZ": "GBCZ3NFBYZAAYW7TJ6YOBJDQJ2AKCANKFKIYOSFIIP7SD5WBYYZYTOO3",
+    "revokedLegalAid": "GCYNNYB7QR5SJWDVOLP6PWO2I4S6QITUC4XFV7MW5ZVGHK6MFYBTKSF3",
+    "applicants": {
+      "A": "GANUKQWDWUEPW5ZQD5AUSGOLNGIMCRM3OE52PBTJLAMSH3V3RKH77DF3",
+      "B": "GADTBI2O5CVNLBU3EVRRS5L2NZDOTIAQ6FQH2GWGU6IOO5Q23IVP4T4Y",
+      "C": "GCGHJCELDKS6J7JK7XWQLPEF3VBN6NZDJWQ7TQ2SNIF35R2CK4GEOOYJ",
+      "D": "GB32U7ZG6DFRFE2OX2EQITQBYKNYFZXNGOHV6HQTY6ZHBDDB4UDUIGCF",
+      "E": "GBV27VN3NHGZDK4VXZ5VGY47LWP5KILNRCS7MQNSVTMFIWKK4SYVZBO4"
+    }
+  },
+  "demoTracks": {
+    "cleared": 1,
+    "inProgress": 2,
+    "denied": 3,
+    "withdrawn": 4,
+    "rescinded": 5
+  },
+  "commitments": {
+    "A": "1aea2dd690e636819a82ae3714b155498557a4c03349d624e218bd770b7d5d73",
+    "B": "d482f3e05a29b917f50a2e2af230a850a6cd98344217ca38e70582b02e8b0d6d",
+    "C": "83205f9bfb752b4876f2f930b723f20af4141b58614d5d2905da32fe671689e0",
+    "D": "49765159bd3d75495cfb67aeb592cf177b569f670661cb6a772b782ec0581905",
+    "E": "09301b79be03c9b7aea7d807c3cac2f962e1cf116e6f57cc515da68417d0ec69"
+  },
+  "fictionalOpening": {
+    "track": 1,
+    "state": "AR",
+    "docket": "60CR-14-0042",
+    "salt": "930ebbd64eb5fc301f2a910b0681b90d65a10effbeb0e8ccac846a87367b96b9",
+    "note": "Fictional docket and salt for demo track A, published so anyone can try the docket check. A real applicant never publishes the salt."
+  },
+  "transactions": [
+    {
+      "label": "upload wasm",
+      "hash": "b482908a47013c21de446021fe8f76709ca8ccc65303425aa39ffde6009d3ab1",
+      "url": "https://stellar.expert/explorer/testnet/tx/b482908a47013c21de446021fe8f76709ca8ccc65303425aa39ffde6009d3ab1",
+      "ledger": 6540991
+    },
+    {
+      "label": "deploy contract",
+      "hash": "c4c0d87b21c4a9e4d83b56f4cf0cb2379f7f2f7024da2ac432fd29775d29b0f2",
+      "url": "https://stellar.expert/explorer/testnet/tx/c4c0d87b21c4a9e4d83b56f4cf0cb2379f7f2f7024da2ac432fd29775d29b0f2",
+      "ledger": 6540992
+    },
+    {
+      "label": "admin grants Fictional Delta Legal Aid",
+      "hash": "ab6af50f37dcc7720e9579ef41c7741efc99346476f19dd300c4f1698e946923",
+      "url": "https://stellar.expert/explorer/testnet/tx/ab6af50f37dcc7720e9579ef41c7741efc99346476f19dd300c4f1698e946923",
+      "ledger": 6540993
+    },
+    {
+      "label": "admin grants Fictional Faulkner County Circuit Clerk",
+      "hash": "33156257d10a807b49f83fa4b4f9d4f5ec153f28b39e13880c48518b44081519",
+      "url": "https://stellar.expert/explorer/testnet/tx/33156257d10a807b49f83fa4b4f9d4f5ec153f28b39e13880c48518b44081519",
+      "ledger": 6540994
+    },
+    {
+      "label": "admin grants Fictional Bexar County District Clerk",
+      "hash": "5bd32ee3acc1f927d36c6120335795e43dcc1ff13ba0f5e3d505dcc7b1240aba",
+      "url": "https://stellar.expert/explorer/testnet/tx/5bd32ee3acc1f927d36c6120335795e43dcc1ff13ba0f5e3d505dcc7b1240aba",
+      "ledger": 6540995
+    },
+    {
+      "label": "admin grants Fictional Pima County Clerk of Court",
+      "hash": "14dc39f178d125766abe4b178134ed2499cd4996f071d5879bd65a6f67157692",
+      "url": "https://stellar.expert/explorer/testnet/tx/14dc39f178d125766abe4b178134ed2499cd4996f071d5879bd65a6f67157692",
+      "ledger": 6540996
+    },
+    {
+      "label": "admin grants Fictional Retired Legal Clinic",
+      "hash": "20ac17582281227b6a8a72b01a6d1f8de0cc643b2b552d47e43afef8b8b04532",
+      "url": "https://stellar.expert/explorer/testnet/tx/20ac17582281227b6a8a72b01a6d1f8de0cc643b2b552d47e43afef8b8b04532",
+      "ledger": 6540997
+    },
+    {
+      "label": "admin revokes Fictional Retired Legal Clinic",
+      "hash": "44fb5d6c13cf573627b31f078f49cc900deb792fcf76be9b7689b3ad01968a4d",
+      "url": "https://stellar.expert/explorer/testnet/tx/44fb5d6c13cf573627b31f078f49cc900deb792fcf76be9b7689b3ad01968a4d",
+      "ledger": 6540998
+    },
+    {
+      "label": "A: applicant opens track (AR)",
+      "hash": "bc72b043748e1bc1f26e3879bdc8e0fe6a455cd4bd08ae34c4bd990d1c565b29",
+      "url": "https://stellar.expert/explorer/testnet/tx/bc72b043748e1bc1f26e3879bdc8e0fe6a455cd4bd08ae34c4bd990d1c565b29",
+      "ledger": 6540999
+    },
+    {
+      "label": "B: applicant opens track (TX)",
+      "hash": "9a35d71efc7a870677fc49f3183199e929d9ee0b1ff902d106534052e57d67b3",
+      "url": "https://stellar.expert/explorer/testnet/tx/9a35d71efc7a870677fc49f3183199e929d9ee0b1ff902d106534052e57d67b3",
+      "ledger": 6541000
+    },
+    {
+      "label": "C: applicant opens track (AZ)",
+      "hash": "1dc5175f00ac31ea2d8f5a940cc9052b88438ced37d612f3806207aa18dcf85f",
+      "url": "https://stellar.expert/explorer/testnet/tx/1dc5175f00ac31ea2d8f5a940cc9052b88438ced37d612f3806207aa18dcf85f",
+      "ledger": 6541001
+    },
+    {
+      "label": "D: applicant opens track (AR)",
+      "hash": "80527d548d7570d3ebc676974e5b07822df827cc4fe4b6e706aa79edd3da7f51",
+      "url": "https://stellar.expert/explorer/testnet/tx/80527d548d7570d3ebc676974e5b07822df827cc4fe4b6e706aa79edd3da7f51",
+      "ledger": 6541002
+    },
+    {
+      "label": "E: applicant opens track (AR)",
+      "hash": "29ae43c4ddd3272fc93883cd9719f1e67c214e7f666f92bcb68384425657b54b",
+      "url": "https://stellar.expert/explorer/testnet/tx/29ae43c4ddd3272fc93883cd9719f1e67c214e7f666f92bcb68384425657b54b",
+      "ledger": 6541003
+    },
+    {
+      "label": "A: legal aid records eligibility check",
+      "hash": "a872923966a13b2ed436c1d7eecbfeae826978d179157dede849e95096ef74a8",
+      "url": "https://stellar.expert/explorer/testnet/tx/a872923966a13b2ed436c1d7eecbfeae826978d179157dede849e95096ef74a8",
+      "ledger": 6541004
+    },
+    {
+      "label": "A: legal aid records petition prepared",
+      "hash": "fd9dd929647d8a6c0fd1ed08b75e370c7c11f3c89948714f7c1aeea88a0aa83d",
+      "url": "https://stellar.expert/explorer/testnet/tx/fd9dd929647d8a6c0fd1ed08b75e370c7c11f3c89948714f7c1aeea88a0aa83d",
+      "ledger": 6541005
+    },
+    {
+      "label": "A: legal aid records petition filed",
+      "hash": "8ec7ca436fde0978df1fd9d20442e52ede26bc206902377a4834a97047fc6e1c",
+      "url": "https://stellar.expert/explorer/testnet/tx/8ec7ca436fde0978df1fd9d20442e52ede26bc206902377a4834a97047fc6e1c",
+      "ledger": 6541006
+    },
+    {
+      "label": "A: clerk records hearing held today",
+      "hash": "e2b46790f25a37176d12c3b2ab957384ce530238808dcc533b4a441aa82d1bbd",
+      "url": "https://stellar.expert/explorer/testnet/tx/e2b46790f25a37176d12c3b2ab957384ce530238808dcc533b4a441aa82d1bbd",
+      "ledger": 6541007
+    },
+    {
+      "label": "A: clerk records order granted",
+      "hash": "b23ad8bf3af68c02fa3b60123a3c3b331a5c260eb053e35085b24b09e7e2b67f",
+      "url": "https://stellar.expert/explorer/testnet/tx/b23ad8bf3af68c02fa3b60123a3c3b331a5c260eb053e35085b24b09e7e2b67f",
+      "ledger": 6541008
+    },
+    {
+      "label": "B: applicant records own eligibility check",
+      "hash": "68031d80b7a79a9637cf9a33869233910178cf7ce70e1eb260b2ad9f8e1b7397",
+      "url": "https://stellar.expert/explorer/testnet/tx/68031d80b7a79a9637cf9a33869233910178cf7ce70e1eb260b2ad9f8e1b7397",
+      "ledger": 6541009
+    },
+    {
+      "label": "B: applicant records petition prepared",
+      "hash": "fe4bd3cefb907a7c54dd624c8dc822fcde9567dd7990433c4feaed75498d28b3",
+      "url": "https://stellar.expert/explorer/testnet/tx/fe4bd3cefb907a7c54dd624c8dc822fcde9567dd7990433c4feaed75498d28b3",
+      "ledger": 6541010
+    },
+    {
+      "label": "B: clerk records petition filed",
+      "hash": "438a99095f9d6032a69b9a58c639dae778ae8747ba5365481fcacd6ce6de2e9e",
+      "url": "https://stellar.expert/explorer/testnet/tx/438a99095f9d6032a69b9a58c639dae778ae8747ba5365481fcacd6ce6de2e9e",
+      "ledger": 6541011
+    },
+    {
+      "label": "C: applicant records own eligibility check",
+      "hash": "e99ff870eb2491b1d193bda1d73012f12d9e1e72d8a039a6bdbabb2be5ecc9a9",
+      "url": "https://stellar.expert/explorer/testnet/tx/e99ff870eb2491b1d193bda1d73012f12d9e1e72d8a039a6bdbabb2be5ecc9a9",
+      "ledger": 6541012
+    },
+    {
+      "label": "C: applicant records petition prepared",
+      "hash": "e94c41286a53167e3b91e00faa30487a7855458ea3c225ecf29c4d608386ec5e",
+      "url": "https://stellar.expert/explorer/testnet/tx/e94c41286a53167e3b91e00faa30487a7855458ea3c225ecf29c4d608386ec5e",
+      "ledger": 6541013
+    },
+    {
+      "label": "C: clerk records petition filed",
+      "hash": "9f91432f6b8b5da023c371e4a52fcac2f7ab73cec7e127842273b199cde40d74",
+      "url": "https://stellar.expert/explorer/testnet/tx/9f91432f6b8b5da023c371e4a52fcac2f7ab73cec7e127842273b199cde40d74",
+      "ledger": 6541014
+    },
+    {
+      "label": "C: clerk records hearing held today",
+      "hash": "271bc08e455a3ae6fbd4817812281cee71abdfd746c4464bc09e452a1ef95268",
+      "url": "https://stellar.expert/explorer/testnet/tx/271bc08e455a3ae6fbd4817812281cee71abdfd746c4464bc09e452a1ef95268",
+      "ledger": 6541015
+    },
+    {
+      "label": "C: clerk records denial",
+      "hash": "1dbb76e50a45551b344080e8d2adca3d9633cb5272149f9a9aaa0521918052cd",
+      "url": "https://stellar.expert/explorer/testnet/tx/1dbb76e50a45551b344080e8d2adca3d9633cb5272149f9a9aaa0521918052cd",
+      "ledger": 6541016
+    },
+    {
+      "label": "D: legal aid records eligibility check",
+      "hash": "2720c690eaaed0bf1499c7304801764bec4cfe56fcaf4cfad7a84750d2cef9f2",
+      "url": "https://stellar.expert/explorer/testnet/tx/2720c690eaaed0bf1499c7304801764bec4cfe56fcaf4cfad7a84750d2cef9f2",
+      "ledger": 6541018
+    },
+    {
+      "label": "D: applicant withdraws",
+      "hash": "b10ce6f98270188386070f02d55ae9f06c1e9aed6b0388cd1f731cdfc611704e",
+      "url": "https://stellar.expert/explorer/testnet/tx/b10ce6f98270188386070f02d55ae9f06c1e9aed6b0388cd1f731cdfc611704e",
+      "ledger": 6541019
+    },
+    {
+      "label": "E: legal aid records eligibility check",
+      "hash": "aa4390dd44bc12441a2c85e40a074f8e78d588087c0ca98f880398309c41a0e0",
+      "url": "https://stellar.expert/explorer/testnet/tx/aa4390dd44bc12441a2c85e40a074f8e78d588087c0ca98f880398309c41a0e0",
+      "ledger": 6541020
+    },
+    {
+      "label": "E: legal aid records petition prepared",
+      "hash": "2f1f8e477c98b6c8691bc2e80cda3a060579b0e45959db7d7c64ac5b1b382b34",
+      "url": "https://stellar.expert/explorer/testnet/tx/2f1f8e477c98b6c8691bc2e80cda3a060579b0e45959db7d7c64ac5b1b382b34",
+      "ledger": 6541021
+    },
+    {
+      "label": "E: clerk records petition filed",
+      "hash": "933589c5919c8e014386f034560acfe85ce3975b75a25165d95aa93d852ba2fd",
+      "url": "https://stellar.expert/explorer/testnet/tx/933589c5919c8e014386f034560acfe85ce3975b75a25165d95aa93d852ba2fd",
+      "ledger": 6541022
+    },
+    {
+      "label": "E: clerk records no hearing required",
+      "hash": "0d6c2b6bde2bb425338544a77254fea7ac06684cab32bd5333c8adad059c7bdf",
+      "url": "https://stellar.expert/explorer/testnet/tx/0d6c2b6bde2bb425338544a77254fea7ac06684cab32bd5333c8adad059c7bdf",
+      "ledger": 6541023
+    },
+    {
+      "label": "E: clerk records order granted",
+      "hash": "c0b4630adcd52bd23328a6b5b22f111976175a6644703b9a4c038661fc14a660",
+      "url": "https://stellar.expert/explorer/testnet/tx/c0b4630adcd52bd23328a6b5b22f111976175a6644703b9a4c038661fc14a660",
+      "ledger": 6541024
+    },
+    {
+      "label": "E: clerk rescinds order entered in error",
+      "hash": "0d0aee5027c32e37afc868082872adc0d99cd5c21f802fc3e45ab35b369009e0",
+      "url": "https://stellar.expert/explorer/testnet/tx/0d0aee5027c32e37afc868082872adc0d99cd5c21f802fc3e45ab35b369009e0",
+      "ledger": 6541026
+    }
+  ]
+}
