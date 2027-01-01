@@ -37,8 +37,7 @@ Soroban contract on soroban-sdk 30.1.0 with a constructor, typed errors, contrac
 
 ## Proof
 
-- Contract ID: pending deploy
-- Transactions: pending deploy. `node scripts/deploy-and-seed.mjs` writes them to `deployments/testnet.json` with stellar.expert links.
+- `clearance-track` contract ID: `CBDHX6JSXDU7VU5O7YUXLHNNCFS2LKCPTASFY2V3WKL2AC6LII24IE6V` (https://stellar.expert/explorer/testnet/contract/CBDHX6JSXDU7VU5O7YUXLHNNCFS2LKCPTASFY2V3WKL2AC6LII24IE6V). Deploy transaction: `c4c0d87b21c4a9e4d83b56f4cf0cb2379f7f2f7024da2ac432fd29775d29b0f2`. All 34 transactions are in `deployments/testnet.json`.
 - v1 proof (earlier version of this repo, classic ManageData transaction, no contract): https://stellar.expert/explorer/testnet/tx/71dcd975ae873873a51beb030cc94438722a54437de6a43bb82c169f59499b6f. Made by the earlier code, kept in `proofs/v1-2026-12-25.json`.
 
 ## How to run
@@ -54,7 +53,7 @@ No environment variables required.
 
 ## Honest scope
 
-Real: the contract and its 31 tests, the compiled wasm, the web verify box, stepper and docket check, and the sandbox that mirrors the contract rules (22 tests). Fictional: every person, office, docket and evidence file in the demo. Not done: testnet deployment of the new contract, any real court or legal aid use, holder binding beyond the docket check. Not legal advice. Not a court or government service.
+Real: the contract and its 31 tests, the compiled wasm, the web verify box, stepper and docket check, and the sandbox that mirrors the contract rules (22 tests). Fictional: every person, office, docket and evidence file in the demo. Not done: any real court or legal aid use, holder binding beyond the docket check. Not legal advice. Not a court or government service.
 
 ## Builder
 

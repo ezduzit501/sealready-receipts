@@ -16,6 +16,6 @@ Rebuild the wasm: `stellar contract build --package clearance-track` (stellar-cl
 
 Layout: contract in `contracts/clearance-track/src/lib.rs`, tests in `src/test.rs`, front end in `web/` (mirror of the rules in `web/sim.js`, tested by `test/sim.test.mjs`), deploy script in `scripts/`.
 
-Proof: new contract is pending deploy. `proofs/v1-2026-12-25.json` is the earlier v1 proof, a classic ManageData transaction made by the earlier version of this repo.
+Proof: new contract `clearance-track` contract ID: `CBDHX6JSXDU7VU5O7YUXLHNNCFS2LKCPTASFY2V3WKL2AC6LII24IE6V` (https://stellar.expert/explorer/testnet/contract/CBDHX6JSXDU7VU5O7YUXLHNNCFS2LKCPTASFY2V3WKL2AC6LII24IE6V). Deploy transaction: `c4c0d87b21c4a9e4d83b56f4cf0cb2379f7f2f7024da2ac432fd29775d29b0f2`. All 34 transactions are in `deployments/testnet.json`. `proofs/v1-2026-12-25.json` is the earlier v1 proof, a classic ManageData transaction made by the earlier version of this repo.
 
 Limits: testnet only, fictional demo data, not legal advice, not a court or government service.

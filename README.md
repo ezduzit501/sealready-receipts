@@ -141,7 +141,12 @@ The committed wasm was built with `stellar contract build` (stellar-cli 30.1.0).
 
 ## Testnet proof
 
-**clearance-track contract: pending deploy.** The build sandbox cannot reach Stellar testnet, so no contract ID or transaction hash is claimed for the new contract yet. Once `node scripts/deploy-and-seed.mjs` runs, `deployments/testnet.json` holds the contract ID, wasm hash and every transaction with a stellar.expert link.
+**`clearance-track` is deployed on Stellar testnet** (December 31, 2026, protocol 30, by this repo's Deploy to testnet GitHub Action).
+
+- Contract ID: `CBDHX6JSXDU7VU5O7YUXLHNNCFS2LKCPTASFY2V3WKL2AC6LII24IE6V` ([stellar.expert](https://stellar.expert/explorer/testnet/contract/CBDHX6JSXDU7VU5O7YUXLHNNCFS2LKCPTASFY2V3WKL2AC6LII24IE6V))
+- Deploy transaction: `c4c0d87b21c4a9e4d83b56f4cf0cb2379f7f2f7024da2ac432fd29775d29b0f2` ([stellar.expert](https://stellar.expert/explorer/testnet/tx/c4c0d87b21c4a9e4d83b56f4cf0cb2379f7f2f7024da2ac432fd29775d29b0f2))
+- Wasm SHA-256 on chain: `c352a211ef6d43456957124ee31499737f32817666b4813aa8f52bf399515e5a`, the same as `artifacts/SHA256SUMS`.
+- All 34 transactions (upload, deploy and demo seeding), each labeled with its explorer link: [`deployments/testnet.json`](deployments/testnet.json).
 
 **v1 proof, from the earlier version of this repo.** The first version had no contract. It anchored one SHA-256 receipt hash with a classic ManageData transaction. That proof was made by the earlier code, which the rebuild removed. It is kept in [`proofs/v1-2026-12-25.json`](proofs/v1-2026-12-25.json) and explained in [`proofs/README.md`](proofs/README.md).
 
@@ -160,7 +165,6 @@ Simulated or fictional:
 - The admin is a single throwaway key. In production it should be a multisig held by the court system or a state administrative office.
 
 Not done:
-- The new contract is not deployed yet (pending deploy, see above).
 - No court, clerk office or legal aid group uses this. No real records.
 - No holder binding. The commitment shows that an order exists for that case. Linking it to the person in front of you still takes the docket check or an off-chain signature from the applicant's address.
 - Metadata can still leak. State, remedy and dates are public. Use a fresh applicant address per track.
